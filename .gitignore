@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+cdk/node_modules/
+
+# Build outputs
+frontend/dist/
+cdk/cdk.out/
+
+# Environment & secrets
+.env
+frontend/.env
+cdk-outputs.json
+
+# Lambda vendored packages (too large for git, install via requirements.txt)
+lambda/botocore/
+lambda/boto3/
+lambda/numpy/
+lambda/sklearn/
+lambda/scipy/
+lambda/s3transfer/
+lambda/jmespath/
+lambda/dateutil/
+lambda/urllib3/
+lambda/six.py
+lambda/certifi/
+lambda/charset_normalizer/
+lambda/idna/
+lambda/requests/
+
+# Lambda deployment zips
+*.zip
+
+# Lambda vendored native libs
+lambda/numpy.libs/
+
+# SageMaker model artifacts
+sagemaker/*.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store

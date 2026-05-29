@@ -1,0 +1,136 @@
+{
+  "deployment_info": {
+    "timestamp": "2026-04-13T17:14:24.959578",
+    "project": "wind-prediction-ml-enhanced",
+    "version": "1.0.0",
+    "description": "Enhanced wind prediction with SageMaker ML models"
+  },
+  "sagemaker_components": {
+    "deepar_forecasting": {
+      "description": "24-72 hour wind forecasting with uncertainty quantification",
+      "model_type": "DeepAR",
+      "instance_type_training": "ml.m5.2xlarge",
+      "instance_type_inference": "ml.m5.large",
+      "framework": "Amazon DeepAR",
+      "hyperparameters": {
+        "time_freq": "H",
+        "epochs": 100,
+        "context_length": 168,
+        "prediction_length": 72,
+        "num_cells": 40,
+        "learning_rate": 0.001
+      },
+      "features": [
+        "Enhanced 72-hour forecasts",
+        "Uncertainty quantification",
+        "Multi-station joint modeling",
+        "Seasonal pattern learning"
+      ]
+    },
+    "microclimate_models": {
+      "description": "Lake-specific terrain-aware wind correction models",
+      "model_type": "Gradient Boosting",
+      "instance_type_training": "ml.m5.large",
+      "instance_type_inference": "ml.t2.medium",
+      "framework": "Scikit-learn",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "subsample": 0.8
+      },
+      "terrain_features": [
+        "Elevation gradients",
+        "Valley shelter index",
+        "Water body influence",
+        "Solar/thermal effects",
+        "Canyon channeling effects"
+      ],
+      "lakes_supported": [
+        "Utah Lake",
+        "Deer Creek Reservoir"
+      ]
+    },
+    "pattern_discovery": {
+      "description": "Regional wind pattern analysis and anomaly detection",
+      "model_type": "Unsupervised Learning",
+      "instance_type_training": "ml.m5.large",
+      "instance_type_inference": "ml.t2.medium",
+      "framework": "Scikit-learn",
+      "algorithms": [
+        "K-Means clustering",
+        "Isolation Forest anomaly detection",
+        "Correlation network analysis",
+        "PCA dimensionality reduction"
+      ],
+      "capabilities": [
+        "Station similarity clustering",
+        "Anomalous weather detection",
+        "Correlation network discovery",
+        "Spatial pattern identification"
+      ]
+    }
+  },
+  "integration_architecture": {
+    "lambda_function": {
+      "name": "enhanced-wind-prediction",
+      "runtime": "python3.9",
+      "timeout": 30,
+      "memory": 512,
+      "environment_variables": {
+        "DEEPAR_ENDPOINT": "${DeepAREndpoint}",
+        "MICROCLIMATE_ENDPOINT": "${MicroclimateEndpoint}",
+        "PATTERN_ENDPOINT": "${PatternEndpoint}"
+      }
+    },
+    "api_gateway": {
+      "name": "wind-prediction-enhanced-api",
+      "stage": "prod",
+      "endpoints": [
+        "POST /predict - Enhanced wind prediction",
+        "GET /forecast/{hours} - Extended forecasting",
+        "GET /patterns/analysis - Pattern analysis results"
+      ]
+    },
+    "s3_buckets": [
+      "wind-ml-models-${account-id}",
+      "wind-training-data-${account-id}",
+      "wind-pattern-analysis-${account-id}"
+    ]
+  },
+  "data_pipeline": {
+    "training_data_sources": [
+      "Weather station network (165 stations)",
+      "Historical wind measurements",
+      "Terrain/elevation data (USGS DEM)",
+      "Lake-specific observations"
+    ],
+    "feature_engineering": [
+      "Spatial interpolation features",
+      "Temporal pattern extraction",
+      "Terrain-based corrections",
+      "Microclimate adjustments"
+    ],
+    "model_training_schedule": "Daily incremental updates",
+    "data_retention": "2 years rolling window"
+  },
+  "monitoring_and_ops": {
+    "cloudwatch_metrics": [
+      "Model endpoint latency",
+      "Prediction accuracy",
+      "API request volume",
+      "Error rates by component"
+    ],
+    "alerts": [
+      "Model drift detection",
+      "Endpoint health checks",
+      "Prediction quality degradation",
+      "Data pipeline failures"
+    ],
+    "model_retraining_triggers": [
+      "Weekly performance review",
+      "Seasonal pattern changes",
+      "New station data availability"
+    ]
+  }
+}
